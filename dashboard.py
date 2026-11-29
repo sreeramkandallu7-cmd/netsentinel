@@ -53,3 +53,14 @@ with right:
         df[["time", "src_ip", "dst_ip", "protocol", "dst_port", "length"]].tail(20),
         use_container_width=True,
     )
+
+    from netsentinel.detectors import run_all_detectors
+
+st.divider()
+st.subheader("Detected alerts")
+alerts = run_all_detectors(df)
+if alerts.empty:
+    st.success("No suspicious activity detected.")
+else:
+    st.error(f"{len(alerts)} alert(s) detected")
+    st.dataframe(alerts, use_container_width=True)
