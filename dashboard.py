@@ -51,10 +51,10 @@ with right:
     st.subheader("Latest packets")
     st.dataframe(
         df[["time", "src_ip", "dst_ip", "protocol", "dst_port", "length"]].tail(20),
-        use_container_width=True,
+        use_container_width="stretch",
     )
 
-    from netsentinel.detectors import run_all_detectors
+from netsentinel.detectors import run_all_detectors
 
 st.divider()
 st.subheader("Detected alerts")
@@ -63,4 +63,4 @@ if alerts.empty:
     st.success("No suspicious activity detected.")
 else:
     st.error(f"{len(alerts)} alert(s) detected")
-    st.dataframe(alerts, use_container_width=True)
+    st.dataframe(alerts, use_container_width="stretch")
